@@ -4,194 +4,359 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101820">
-<title>CarCare | مراقبت از خودرو</title>
+<meta name="theme-color" content="#d71920">
+<meta name="description" content="CarCare - دستیار هوشمند نگهداری خودرو">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>CarCare | مدیریت خودرو</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101820;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
-header{background:#192733;padding:25px 18px;border-bottom:3px solid #00d9a5}
-header h1{margin:0;color:#00d9a5;font-size:27px}
-header p{color:#aab8c2;font-size:13px}
-main{max-width:750px;margin:auto;padding:16px}
-.card{background:#1b2a36;border:1px solid #304451;border-radius:14px;padding:17px;margin-bottom:16px}
-h2{font-size:17px;color:#00d9a5;margin-top:0}
-input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:9px;border:1px solid #405463;background:#101c26;color:white;font-size:14px}
-button{background:#00b88a;color:#061a16;font-weight:bold;border:0;cursor:pointer}
-button.secondary{background:#344956;color:white}
-button.danger{background:#a83245;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:#263b49;padding:14px;border-radius:10px;text-align:center}
-.stat strong{display:block;color:#00d9a5;font-size:20px;margin-top:7px}
-small{color:#aab8c2}
-.item{background:#263b49;padding:13px;border-radius:10px;margin:9px 0}
-.item strong{color:#00d9a5}
-.item button{width:auto;padding:8px 13px}
-.empty{color:#aab8c2;text-align:center;padding:12px}
-footer{text-align:center;color:#71838e;padding:20px;font-size:12px}
+body{
+ margin:0;background:#101114;color:#f5f5f5;
+ font-family:Tahoma,Arial,sans-serif;
+ padding-bottom:85px;
+}
+header{
+ padding:23px 20px;background:linear-gradient(135deg,#24262c,#111);
+ border-bottom:2px solid #d71920;
+}
+.brand{font-size:27px;font-weight:900;font-style:italic}
+.brand span{color:#ed252d}
+header p{color:#aaa;font-size:12px;margin-bottom:0}
+main{padding:16px;max-width:650px;margin:auto}
+.card{
+ background:#1c1e23;border:1px solid #303239;
+ border-radius:15px;padding:17px;margin-bottom:15px;
+}
+h2{font-size:17px;margin:0 0 15px}
+h3{font-size:14px}
+small,.muted{color:#aaa}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+ background:#24262d;padding:15px;border-radius:12px;
+ border-right:3px solid #df2029;
+}
+.stat strong{display:block;font-size:22px;margin-top:8px}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0 13px;
+ background:#111318;color:white;border:1px solid #41434b;
+ border-radius:9px;font-size:14px;
+}
+button{
+ background:#d71920;color:white;border:0;border-radius:9px;
+ padding:12px 15px;font-size:13px;font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{background:#34363d}
+button.danger{background:#852126}
+button:active{opacity:.7}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.item{
+ background:#26282f;padding:12px;border-radius:10px;
+ margin:9px 0;border-right:3px solid #d71920;
+}
+.item strong{display:block;margin-bottom:6px}
+.item button{margin-top:8px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ background:#191a1f;border-top:1px solid #393a40;
+ padding:10px 3px;z-index:5;
+}
+nav button{
+ background:transparent;color:#aaa;padding:8px 5px;
+ font-size:11px;flex:1;
+}
+nav button.active{color:#ff343c}
+.page{display:none}
+.page.active{display:block}
+.red{color:#ff4249}
+.empty{text-align:center;color:#888;padding:20px}
+footer{text-align:center;color:#666;font-size:11px;padding:20px}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>CARCARE</h1>
-<p>همیشه مراقب خودروی خودت باش 🚘</p>
+ <div class="brand">Car<span>Care</span></div>
+ <p>دستیار هوشمند نگهداری و مدیریت خودرو</p>
 </header>
+
 <main>
-<section class="card">
-<h2>داشبورد خودرو</h2>
-<div class="grid">
-<div class="stat">خودروی من<strong id="carName">ثبت نشده</strong></div>
-<div class="stat">کیلومتر فعلی<strong id="kmDisplay">۰</strong></div>
-<div class="stat">سرویس‌ها<strong id="serviceCount">۰</strong></div>
-<div class="stat">یادآوری‌ها<strong id="reminderCount">۰</strong></div>
-</div>
+
+<section id="home" class="page active">
+ <div class="card">
+  <h2>خوش آمدید 👋</h2>
+  <div id="welcome" class="muted">به CarCare خوش آمدید</div>
+  <p class="red" id="vehicleSummary">هنوز خودرویی ثبت نشده است.</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <small>یادآورهای فعال</small>
+   <strong id="reminderCount">۰</strong>
+  </div>
+  <div class="stat">
+   <small>تعداد سرویس‌ها</small>
+   <strong id="serviceCount">۰</strong>
+  </div>
+  <div class="stat">
+   <small>مجموع هزینه‌ها</small>
+   <strong id="totalCost">۰</strong>
+  </div>
+  <div class="stat">
+   <small>وضعیت خودرو</small>
+   <strong style="font-size:17px">مدیریت‌شده</strong>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>یادآورهای نزدیک</h2>
+  <div id="upcoming"></div>
+ </div>
 </section>
 
-<section class="card">
-<h2>🚗 مشخصات خودرو</h2>
-<input id="brand" placeholder="برند خودرو">
-<input id="model" placeholder="مدل خودرو">
-<input id="year" type="number" placeholder="سال ساخت">
-<input id="currentKm" type="number" placeholder="کیلومتر فعلی">
-<button onclick="saveCar()">ذخیره مشخصات خودرو</button>
+<section id="vehicle" class="page">
+ <div class="card">
+  <h2>🚘 مشخصات خودرو</h2>
+  <label>نام خودرو</label>
+  <input id="carName" placeholder="مثلاً پژو ۲۰۶">
+  <label>مدل سال</label>
+  <input id="carYear" placeholder="مثلاً ۱۳۹۰">
+  <label>شماره پلاک (اختیاری)</label>
+  <input id="carPlate" placeholder="شماره پلاک">
+  <label>کارکرد فعلی (کیلومتر)</label>
+  <input id="carKm" type="number" placeholder="مثلاً ۱۵۰۰۰۰">
+  <button onclick="saveVehicle()">ذخیره مشخصات خودرو</button>
+ </div>
 </section>
 
-<section class="card">
-<h2>🛠 ثبت سرویس جدید</h2>
-<select id="serviceType">
-<option value="تعویض روغن موتور">تعویض روغن موتور</option>
-<option value="تعویض فیلتر روغن">تعویض فیلتر روغن</option>
-<option value="تعویض فیلتر هوا">تعویض فیلتر هوا</option>
-<option value="تعویض فیلتر کابین">تعویض فیلتر کابین</option>
-<option value="تعویض تسمه تایم">تعویض تسمه تایم</option>
-<option value="تعویض لنت ترمز">تعویض لنت ترمز</option>
-<option value="سایر">سایر</option>
-</select>
-<input id="serviceKm" type="number" placeholder="کیلومتر هنگام سرویس">
-<input id="serviceDate" type="date">
-<input id="serviceCost" type="number" placeholder="هزینه سرویس (تومان)">
-<input id="serviceNote" placeholder="توضیحات (اختیاری)">
-<button onclick="addService()">ثبت سرویس</button>
+<section id="reminders" class="page">
+ <div class="card">
+  <h2>⏰ ثبت یادآور جدید</h2>
+  <label>عنوان یادآور</label>
+  <input id="remTitle" placeholder="مثلاً تعویض روغن">
+  <label>تاریخ سررسید</label>
+  <input id="remDate" type="date">
+  <label>کارکرد سررسید (کیلومتر)</label>
+  <input id="remKm" type="number" placeholder="اختیاری">
+  <button onclick="addReminder()">ثبت یادآور</button>
+ </div>
+ <div class="card">
+  <h2>یادآورهای من</h2>
+  <div id="reminderList"></div>
+ </div>
 </section>
 
-<section class="card">
-<h2>⏰ یادآور سرویس بعدی</h2>
-<select id="reminderType">
-<option value="تعویض روغن موتور">تعویض روغن موتور</option>
-<option value="تعویض فیلترها">تعویض فیلترها</option>
-<option value="تسمه تایم">تسمه تایم</option>
-<option value="لنت ترمز">لنت ترمز</option>
-<option value="سایر">سایر</option>
-</select>
-<input id="dueKm" type="number" placeholder="کیلومتر موعد سرویس">
-<input id="dueDate" type="date">
-<button onclick="addReminder()">ثبت یادآور</button>
+<section id="expenses" class="page">
+ <div class="card">
+  <h2>💰 ثبت هزینه خودرو</h2>
+  <label>نوع هزینه</label>
+  <select id="expenseTitle">
+   <option>سوخت</option>
+   <option>تعمیرات</option>
+   <option>تعویض روغن</option>
+   <option>بیمه</option>
+   <option>قطعات یدکی</option>
+   <option>سایر</option>
+  </select>
+  <label>مبلغ (تومان)</label>
+  <input id="expenseAmount" type="number" placeholder="مبلغ هزینه">
+  <label>توضیحات</label>
+  <input id="expenseNote" placeholder="توضیحات اختیاری">
+  <button onclick="addExpense()">ثبت هزینه</button>
+ </div>
+ <div class="card">
+  <h2>لیست هزینه‌ها</h2>
+  <div id="expenseList"></div>
+ </div>
 </section>
 
-<section class="card">
-<h2>🔔 وضعیت یادآورها</h2>
-<div id="reminderList" class="empty">هنوز یادآوری ثبت نشده است.</div>
+<section id="history" class="page">
+ <div class="card">
+  <h2>🔧 ثبت سوابق سرویس</h2>
+  <label>عنوان سرویس یا تعمیر</label>
+  <input id="serviceTitle" placeholder="مثلاً تعویض لنت ترمز">
+  <label>کارکرد هنگام سرویس</label>
+  <input id="serviceKm" type="number" placeholder="کیلومتر">
+  <label>تاریخ سرویس</label>
+  <input id="serviceDate" type="date">
+  <label>توضیحات</label>
+  <textarea id="serviceNote" placeholder="توضیحات سرویس"></textarea>
+  <button onclick="addService()">ثبت سابقه</button>
+ </div>
+ <div class="card">
+  <h2>سوابق ثبت‌شده</h2>
+  <div id="serviceList"></div>
+ </div>
 </section>
 
-<section class="card">
-<h2>📋 تاریخچه سرویس‌ها</h2>
-<div id="serviceList" class="empty">هنوز سرویسی ثبت نشده است.</div>
-</section>
-
-<section class="card">
-<h2>💾 مدیریت اطلاعات</h2>
-<button class="secondary" onclick="exportData()">دریافت نسخه پشتیبان</button>
-<button class="danger" onclick="clearData()">حذف تمام اطلاعات</button>
-<small>اطلاعات این نسخه در حافظه مرورگر همین دستگاه ذخیره می‌شود.</small>
-</section>
 </main>
-<footer>CARCARE · Vehicle Service Reminder</footer>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">⌂<br>خانه</button>
+ <button onclick="showPage('vehicle',this)">🚘<br>خودرو</button>
+ <button onclick="showPage('reminders',this)">⏰<br>یادآورها</button>
+ <button onclick="showPage('expenses',this)">💰<br>هزینه‌ها</button>
+ <button onclick="showPage('history',this)">🔧<br>سوابق</button>
+</nav>
 
 <script>
-const load=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def));
-let car=load("cc_car",{});
-let services=load("cc_services",[]);
-let reminders=load("cc_reminders",[]);
+const $ = id => document.getElementById(id);
 
-function save(){
-localStorage.setItem("cc_car",JSON.stringify(car));
-localStorage.setItem("cc_services",JSON.stringify(services));
-localStorage.setItem("cc_reminders",JSON.stringify(reminders));
-render();
+function load(key, fallback){
+ try{return JSON.parse(localStorage.getItem(key)) ?? fallback}
+ catch{return fallback}
 }
-function fa(n){return Number(n||0).toLocaleString("fa-IR")}
-function saveCar(){
-car={brand:brand.value.trim(),model:model.value.trim(),year:year.value,km:Number(currentKm.value)||0};
-if(!car.brand||!car.model){alert("برند و مدل خودرو را وارد کنید.");return;}
-save();alert("مشخصات خودرو ذخیره شد.");
+function save(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
 }
-function addService(){
-if(!serviceKm.value||!serviceDate.value){alert("کیلومتر و تاریخ سرویس را وارد کنید.");return;}
-services.unshift({id:Date.now(),type:serviceType.value,km:Number(serviceKm.value),date:serviceDate.value,cost:Number(serviceCost.value)||0,note:serviceNote.value});
-if(car.km<Number(serviceKm.value))car.km=Number(serviceKm.value);
-serviceKm.value="";serviceCost.value="";serviceNote.value="";
-save();alert("سرویس ثبت شد.");
+
+let vehicle=load("cc_vehicle",{});
+let reminders=load("cc_reminders",[]);
+let expenses=load("cc_expenses",[]);
+let services=load("cc_services",[]);
+
+function money(value){
+ return Number(value||0).toLocaleString("fa-IR");
 }
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
+}
+
+function saveVehicle(){
+ vehicle={
+ name:$("carName").value.trim(),
+ year:$("carYear").value.trim(),
+ plate:$("carPlate").value.trim(),
+ km:$("carKm").value
+ };
+ save("cc_vehicle",vehicle);
+ render();
+ alert("مشخصات خودرو ذخیره شد.");
+}
+
 function addReminder(){
-if(!dueKm.value&&!dueDate.value){alert("حداقل کیلومتر یا تاریخ موعد را وارد کنید.");return;}
-reminders.unshift({id:Date.now(),type:reminderType.value,km:Number(dueKm.value)||0,date:dueDate.value,done:false});
-dueKm.value="";dueDate.value="";
-save();alert("یادآور ثبت شد.");
+ const title=$("remTitle").value.trim();
+ const date=$("remDate").value;
+ if(!title||!date){alert("عنوان و تاریخ را وارد کنید.");return}
+ reminders.push({
+ id:Date.now(),title,date,km:$("remKm").value
+ });
+ save("cc_reminders",reminders);
+ $("remTitle").value="";
+ $("remDate").value="";
+ $("remKm").value="";
+ render();
+ alert("یادآور ثبت شد.");
 }
-function status(r){
-let parts=[];
-if(r.km&&car.km>=r.km)parts.push("موعد کیلومتری رسیده");
-if(r.date&&new Date(r.date+"T23:59:59")<=new Date())parts.push("موعد زمانی رسیده");
-if(parts.length)return "⚠️ "+parts.join(" و ");
-return "✓ موعد نرسیده";
-}
-function render(){
-carName.textContent=car.brand?(car.brand+" "+car.model):"ثبت نشده";
-kmDisplay.textContent=fa(car.km);
-serviceCount.textContent=fa(services.length);
-reminderCount.textContent=fa(reminders.filter(r=>!r.done).length);
-if(car.brand){brand.value=car.brand;model.value=car.model;year.value=car.year||"";currentKm.value=car.km||"";}
-reminderList.innerHTML=reminders.length?reminders.map(r=>`
-<div class="item">
-<strong>${r.type}</strong>
-<p>موعد کیلومتری: ${r.km?fa(r.km):"ثبت نشده"}</p>
-<p>موعد تاریخ: ${r.date||"ثبت نشده"}</p>
-<p>${r.done?"انجام شده":status(r)}</p>
-<button onclick="finishReminder(${r.id})">انجام شد</button>
-<button class="danger" onclick="deleteReminder(${r.id})">حذف</button>
-</div>`).join(""):'<p class="empty">هنوز یادآوری ثبت نشده است.</p>';
-serviceList.innerHTML=services.length?services.map(s=>`
-<div class="item">
-<strong>${s.type}</strong>
-<p>کیلومتر: ${fa(s.km)} | تاریخ: ${s.date}</p>
-<p>هزینه: ${fa(s.cost)} تومان</p>
-<p>${s.note||""}</p>
-<button class="danger" onclick="deleteService(${s.id})">حذف</button>
-</div>`).join(""):'<p class="empty">هنوز سرویسی ثبت نشده است.</p>';
-}
-function finishReminder(id){
-reminders=reminders.map(r=>r.id===id?{...r,done:true}:r);save();
-}
+
 function deleteReminder(id){
-if(confirm("این یادآور حذف شود؟")){reminders=reminders.filter(r=>r.id!==id);save();}
+ reminders=reminders.filter(x=>x.id!==id);
+ save("cc_reminders",reminders);
+ render();
 }
+
+function addExpense(){
+ const amount=Number($("expenseAmount").value);
+ if(!amount||amount<0){alert("مبلغ معتبر وارد کنید.");return}
+ expenses.push({
+ id:Date.now(),
+ title:$("expenseTitle").value,
+ amount,
+ note:$("expenseNote").value,
+ date:new Date().toLocaleDateString("fa-IR")
+ });
+ save("cc_expenses",expenses);
+ $("expenseAmount").value="";
+ $("expenseNote").value="";
+ render();
+ alert("هزینه ثبت شد.");
+}
+
+function deleteExpense(id){
+ expenses=expenses.filter(x=>x.id!==id);
+ save("cc_expenses",expenses);
+ render();
+}
+
+function addService(){
+ const title=$("serviceTitle").value.trim();
+ if(!title){alert("عنوان سرویس را وارد کنید.");return}
+ services.push({
+ id:Date.now(),
+ title,
+ km:$("serviceKm").value,
+ date:$("serviceDate").value,
+ note:$("serviceNote").value
+ });
+ save("cc_services",services);
+ $("serviceTitle").value="";
+ $("serviceKm").value="";
+ $("serviceDate").value="";
+ $("serviceNote").value="";
+ render();
+ alert("سابقه سرویس ثبت شد.");
+}
+
 function deleteService(id){
-if(confirm("این سرویس حذف شود؟")){services=services.filter(s=>s.id!==id);save();}
+ services=services.filter(x=>x.id!==id);
+ save("cc_services",services);
+ render();
 }
-function clearData(){
-if(confirm("تمام اطلاعات خودرو، سرویس‌ها و یادآورها حذف شوند؟")){
-car={};services=[];reminders=[];save();
+
+function render(){
+ $("vehicleSummary").textContent=vehicle.name
+ ? vehicle.name+" | مدل "+(vehicle.year||"نامشخص")+" | کارکرد "+money(vehicle.km)+" کیلومتر"
+ : "هنوز خودرویی ثبت نشده است.";
+
+ $("reminderCount").textContent=money(reminders.length);
+ $("serviceCount").textContent=money(services.length);
+ $("totalCost").textContent=money(expenses.reduce((s,x)=>s+x.amount,0))+" تومان";
+
+ $("upcoming").innerHTML=reminders.length
+ ? reminders.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4)
+ .map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>${safe(x.date)}</small></div>`).join("")
+ : '<div class="empty">یادآوری ثبت نشده است.</div>';
+
+ $("reminderList").innerHTML=reminders.length
+ ? reminders.map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>تاریخ: ${safe(x.date)} | کیلومتر: ${safe(x.km||"ثبت نشده")}</small><br><button class="danger" onclick="deleteReminder(${x.id})">حذف</button></div>`).join("")
+ : '<div class="empty">هنوز یادآوری ندارید.</div>';
+
+ $("expenseList").innerHTML=expenses.length
+ ? expenses.slice().reverse().map(x=>`<div class="item"><strong>${safe(x.title)} - ${money(x.amount)} تومان</strong><small>${safe(x.date)} | ${safe(x.note)}</small><br><button class="danger" onclick="deleteExpense(${x.id})">حذف</button></div>`).join("")
+ : '<div class="empty">هزینه‌ای ثبت نشده است.</div>';
+
+ $("serviceList").innerHTML=services.length
+ ? services.slice().reverse().map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>تاریخ: ${safe(x.date||"ثبت نشده")} | کارکرد: ${money(x.km)} کیلومتر<br>${safe(x.note)}</small><br><button class="danger" onclick="deleteService(${x.id})">حذف</button></div>`).join("")
+ : '<div class="empty">سابقه‌ای ثبت نشده است.</div>';
 }
-}
-function exportData(){
-const data={car,services,reminders};
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="CarCare-backup.json";
-a.click();
-URL.revokeObjectURL(a.href);
-}
+
+$("carName").value=vehicle.name||"";
+$("carYear").value=vehicle.year||"";
+$("carPlate").value=vehicle.plate||"";
+$("carKm").value=vehicle.km||"";
+
 render();
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(console.error);
+ });
+}
 </script>
+
+<footer>CarCare © 2026 | مدیریت هوشمند خودرو</footer>
 </body>
 </html>
