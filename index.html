@@ -3,184 +3,139 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111318">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101216">
 <meta name="description" content="CarCare - مدیریت هوشمند خودرو">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png">
 <title>CarCare | مدیریت خودرو</title>
-
 <style>
-:root{
- --bg:#101216;
- --panel:#191c22;
- --panel2:#22262e;
- --red:#e32630;
- --white:#f5f5f5;
- --muted:#9298a3;
- --border:#30343d;
-}
+:root{--bg:#101216;--card:#1b1e25;--red:#e32630;--muted:#9ba0aa;--line:#30343d}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Tahoma,Arial,sans-serif;
- padding-bottom:95px;
-}
-header{
- padding:23px 20px 19px;
- background:linear-gradient(140deg,#252932,#111318);
- border-bottom:1px solid #393d47;
-}
-.top{display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:27px;font-weight:900;letter-spacing:-1px}
+body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial;padding-bottom:90px}
+header{padding:18px 20px;background:#171a20;border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:27px;font-weight:900;font-style:italic}
 .brand span{color:var(--red)}
-.tag{font-size:11px;color:var(--muted);margin-top:7px}
-.header-icon{
- width:43px;height:43px;border:1px solid #424751;
- border-radius:13px;display:grid;place-items:center;
- color:var(--red);font-size:22px;
-}
-main{max-width:680px;margin:auto;padding:17px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:17px;padding:17px;margin-bottom:15px;
-}
-h2{font-size:16px;margin:0 0 15px}
-h3{font-size:14px}
-p{line-height:1.9}
-.muted,small{color:var(--muted)}
-.red{color:#ff555d}
-.welcome{
- background:linear-gradient(125deg,#282b33,#191b21);
- border:1px solid #393d47;
- border-radius:19px;padding:21px;margin-bottom:15px;
-}
-.welcome h2{font-size:19px}
-.welcome p{font-size:12px;color:var(--muted)}
-.vehicle-label{
- display:inline-block;background:#352126;color:#ff737a;
- border-radius:8px;padding:7px 10px;font-size:12px;
- margin-top:8px;
-}
+.tag{font-size:10px;color:var(--muted);margin-top:5px}
+.logo{border:1px solid #444;border-radius:12px;padding:10px;color:#ff454e;font-size:23px}
+main{max-width:680px;margin:auto;padding:16px}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(140deg,#292d36,#17191f);border:1px solid #414550;border-radius:20px;padding:18px;margin-bottom:16px;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:center}
+.hero h2{font-size:19px;margin:0}
+.hero p{font-size:11px;color:var(--muted)}
+.car-art{width:100%;height:auto;display:block;margin:10px auto 0}
+.car-label{background:#3a2025;color:#ff777e;border-radius:9px;padding:8px 11px;font-size:12px;display:inline-block}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.stat{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:15px;min-width:0;
-}
-.stat-head{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
-.ico{
- width:35px;height:35px;display:grid;place-items:center;
- background:#322126;border-radius:11px;color:#ff5961;
- font-size:19px;flex-shrink:0;
-}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px}
+.stat-head{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--muted)}
+.ico{width:35px;height:35px;border-radius:11px;background:#382126;color:#ff626a;display:grid;place-items:center;font-size:19px}
 .stat strong{display:block;font-size:19px;margin-top:12px;overflow-wrap:anywhere}
-.section-head{
- display:flex;align-items:center;justify-content:space-between;
- margin:22px 2px 13px;
-}
-.section-head h2{margin:0}
-.item{
- background:var(--panel2);border:1px solid #353943;
- border-right:3px solid var(--red);
- padding:13px;border-radius:12px;margin:10px 0;
-}
-.item strong{display:block;margin-bottom:7px;font-size:13px}
-.item small{font-size:11px;line-height:2}
-.item button{margin-top:10px}
-input,select,textarea{
- display:block;width:100%;padding:13px;margin:8px 0 15px;
- border:1px solid #414651;border-radius:10px;
- background:#11141a;color:white;font-size:14px;
- font-family:inherit;outline:none;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--red)}
-label{font-size:12px;color:#c5c8ce}
-button{
- background:var(--red);color:white;border:0;
- border-radius:10px;padding:12px 16px;
- font-family:inherit;font-weight:bold;font-size:12px;
- cursor:pointer;
-}
-button:active{opacity:.7}
+h2{font-size:16px;margin:0 0 14px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
+.section h2{margin:0}
+.item{background:#252932;border-right:3px solid var(--red);padding:13px;border-radius:11px;margin:10px 0}
+.item strong{display:block;font-size:13px;margin-bottom:7px}
+.item small{font-size:11px;color:var(--muted);line-height:2}
+.item button{margin-top:9px}
+.muted,small{color:var(--muted)}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#11141a;color:white;border:1px solid #414651;border-radius:10px;font:13px Tahoma}
+label{font-size:12px;color:#ccc}
+button{border:0;border-radius:10px;padding:12px 15px;background:var(--red);color:white;font-weight:bold;font-family:Tahoma;font-size:12px;cursor:pointer}
 button.secondary{background:#383d47}
-button.danger{background:#76262c}
-button.full{width:100%}
-.page{display:none}
-.page.active{display:block}
-.empty{text-align:center;color:var(--muted);padding:22px;font-size:12px}
-nav{
- position:fixed;bottom:0;left:0;right:0;z-index:10;
- background:#191c22;border-top:1px solid #353943;
- display:flex;justify-content:space-around;
- padding:8px 2px calc(8px + env(safe-area-inset-bottom));
-}
-nav button{
- background:transparent;color:#9298a3;flex:1;
- padding:6px 1px;font-size:10px;font-weight:normal;
- border-radius:9px;line-height:1.8;
-}
-nav button .navico{display:block;font-size:20px}
-nav button.active{color:#ff555d;background:#302126}
-footer{text-align:center;color:#626873;font-size:10px;padding:20px}
-@media(min-width:600px){
- .stats{grid-template-columns:repeat(4,1fr)}
-}
+button.danger{background:#81272d}
+.full{width:100%}
+.empty{text-align:center;color:#888;padding:20px;font-size:12px}
+.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shortcut{background:#252932;border:1px solid #383d47;border-radius:13px;padding:14px 5px;text-align:center;cursor:pointer}
+.shortcut span{display:block;font-size:22px;color:#ff5962;margin-bottom:8px}
+.shortcut small{font-size:10px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#191c22;border-top:1px solid #353943;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;background:transparent;color:#9298a3;padding:6px 1px;font-size:10px;font-weight:normal;line-height:1.8}
+nav button.active{background:#352126;color:#ff626a}
+.navico{display:block;font-size:20px}
+footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
 </style>
 </head>
-
 <body>
 <header>
- <div class="top">
+ <div class="head">
   <div>
    <div class="brand">Car<span>Care</span></div>
    <div class="tag">دستیار هوشمند نگهداری و مدیریت خودرو</div>
   </div>
-  <div class="header-icon">⌁</div>
+  <div class="logo">⚙</div>
  </div>
 </header>
 
 <main>
 <section id="home" class="page active">
- <div class="welcome">
-  <h2>خوش آمدید 👋</h2>
-  <p>همه چیز درباره خودرویتان، در یک مکان</p>
-  <div id="vehicleSummary" class="vehicle-label">هنوز خودرویی ثبت نشده است.</div>
+ <div class="hero">
+  <div class="hero-top">
+   <div><h2>خوش آمدید 👋</h2><p>خودروی خود را هوشمندانه مدیریت کنید</p></div>
+   <span style="color:#ff5962;font-size:12px">CARCARE</span>
+  </div>
+
+  <svg class="car-art" viewBox="0 0 520 230" role="img" aria-label="تصویر گرافیکی خودروی نقره‌ای">
+   <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="#f4f5f7"/>
+     <stop offset=".45" stop-color="#aeb4be"/>
+     <stop offset="1" stop-color="#555d69"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+     <stop stop-color="#697988"/><stop offset="1" stop-color="#171e28"/>
+    </linearGradient>
+    <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+   </defs>
+   <ellipse cx="260" cy="188" rx="190" ry="15" fill="#000" opacity=".8" filter="url(#shadow)"/>
+   <path d="M75 151 L90 115 Q98 103 130 98 L179 54 Q194 40 222 39 L324 43 Q344 44 365 69 L406 108 Q435 112 450 133 L455 164 L430 178 L89 178 L65 166Z" fill="url(#body)" stroke="#d8dce2" stroke-width="2"/>
+   <path d="M149 99 L192 57 Q202 48 224 48 L268 49 L270 100Z" fill="url(#glass)" stroke="#a9b0ba" stroke-width="3"/>
+   <path d="M280 49 L323 53 Q340 57 354 79 L373 101 L280 101Z" fill="url(#glass)" stroke="#a9b0ba" stroke-width="3"/>
+   <path d="M73 151 Q160 141 260 145 Q370 139 451 151" fill="none" stroke="#fff" opacity=".45" stroke-width="3"/>
+   <path d="M82 119 L117 111 L132 131 L78 137Z" fill="#ff5058"/>
+   <path d="M404 116 L438 133 L443 146 L402 141Z" fill="#f3f4f5"/>
+   <path d="M88 165 L430 165" stroke="#303640" stroke-width="4"/>
+   <circle cx="158" cy="168" r="29" fill="#171a20" stroke="#737b87" stroke-width="5"/>
+   <circle cx="158" cy="168" r="13" fill="#aeb5bf"/>
+   <circle cx="158" cy="168" r="5" fill="#343a44"/>
+   <circle cx="370" cy="168" r="29" fill="#171a20" stroke="#737b87" stroke-width="5"/>
+   <circle cx="370" cy="168" r="13" fill="#aeb5bf"/>
+   <circle cx="370" cy="168" r="5" fill="#343a44"/>
+   <path d="M205 110 L270 110" stroke="#fff" stroke-width="2" opacity=".4"/>
+   <path d="M290 110 L347 110" stroke="#fff" stroke-width="2" opacity=".4"/>
+  </svg>
+  <div class="car-label" id="vehicleSummary">هنوز خودرویی ثبت نشده است</div>
  </div>
 
  <div class="stats">
-  <div class="stat">
-   <div class="stat-head"><span class="ico">◷</span>یادآورهای فعال</div>
-   <strong id="reminderCount">۰</strong>
-  </div>
-  <div class="stat">
-   <div class="stat-head"><span class="ico">⚙</span>سرویس‌ها</div>
-   <strong id="serviceCount">۰</strong>
-  </div>
-  <div class="stat">
-   <div class="stat-head"><span class="ico">▤</span>مجموع هزینه‌ها</div>
-   <strong id="totalCost">۰</strong>
-  </div>
-  <div class="stat">
-   <div class="stat-head"><span class="ico">🚘</span>خودروی من</div>
-   <strong style="font-size:14px">مدیریت خودرو</strong>
-  </div>
+  <div class="stat"><div class="stat-head"><span class="ico">◷</span>یادآورهای فعال</div><strong id="reminderCount">۰</strong></div>
+  <div class="stat"><div class="stat-head"><span class="ico">⚙</span>تعداد سرویس‌ها</div><strong id="serviceCount">۰</strong></div>
+  <div class="stat"><div class="stat-head"><span class="ico">▤</span>مجموع هزینه‌ها</div><strong id="totalCost" style="font-size:15px">۰</strong></div>
+  <div class="stat"><div class="stat-head"><span class="ico">🚘</span>وضعیت خودرو</div><strong style="font-size:15px">مدیریت‌شده</strong></div>
  </div>
 
- <div class="section-head"><h2>یادآورهای نزدیک</h2></div>
+ <div class="section"><h2>دسترسی سریع</h2></div>
+ <div class="shortcuts">
+  <div class="shortcut" onclick="go('vehicle')"><span>🚘</span><small>خودرو</small></div>
+  <div class="shortcut" onclick="go('reminders')"><span>◷</span><small>یادآور جدید</small></div>
+  <div class="shortcut" onclick="go('expenses')"><span>▤</span><small>ثبت هزینه</small></div>
+  <div class="shortcut" onclick="go('history')"><span>⚙</span><small>سرویس جدید</small></div>
+  <div class="shortcut" onclick="go('expenses')"><span>◈</span><small>گزارش هزینه</small></div>
+  <div class="shortcut" onclick="go('history')"><span>▣</span><small>سوابق خودرو</small></div>
+ </div>
+ <div class="section"><h2>یادآورهای نزدیک</h2></div>
  <div class="card"><div id="upcoming"></div></div>
 </section>
 
 <section id="vehicle" class="page">
  <div class="card">
   <h2>🚘 مشخصات خودرو</h2>
-  <label>نام خودرو</label>
-  <input id="carName" placeholder="مثلاً پژو ۲۰۶">
-  <label>مدل سال</label>
-  <input id="carYear" placeholder="مثلاً ۱۳۹۰">
-  <label>شماره پلاک (اختیاری)</label>
-  <input id="carPlate" placeholder="شماره پلاک">
-  <label>کارکرد فعلی (کیلومتر)</label>
-  <input id="carKm" type="number" placeholder="مثلاً ۱۵۰۰۰۰">
+  <label>نام خودرو</label><input id="carName" placeholder="مثلاً پژو ۲۰۶">
+  <label>مدل سال</label><input id="carYear" placeholder="مثلاً ۱۳۹۰">
+  <label>شماره پلاک (اختیاری)</label><input id="carPlate" placeholder="شماره پلاک">
+  <label>کارکرد فعلی (کیلومتر)</label><input id="carKm" type="number" placeholder="مثلاً ۱۵۰۰۰۰">
   <button class="full" onclick="saveVehicle()">ذخیره مشخصات خودرو</button>
  </div>
 </section>
@@ -188,12 +143,9 @@ footer{text-align:center;color:#626873;font-size:10px;padding:20px}
 <section id="reminders" class="page">
  <div class="card">
   <h2>◷ ثبت یادآور جدید</h2>
-  <label>عنوان یادآور</label>
-  <input id="remTitle" placeholder="مثلاً تعویض روغن">
-  <label>تاریخ سررسید</label>
-  <input id="remDate" type="date">
-  <label>کارکرد سررسید (کیلومتر)</label>
-  <input id="remKm" type="number" placeholder="اختیاری">
+  <label>عنوان یادآور</label><input id="remTitle" placeholder="مثلاً تعویض روغن">
+  <label>تاریخ سررسید</label><input id="remDate" type="date">
+  <label>کارکرد سررسید (کیلومتر)</label><input id="remKm" type="number" placeholder="اختیاری">
   <button class="full" onclick="addReminder()">ثبت یادآور</button>
  </div>
  <div class="card"><h2>یادآورهای من</h2><div id="reminderList"></div></div>
@@ -203,15 +155,9 @@ footer{text-align:center;color:#626873;font-size:10px;padding:20px}
  <div class="card">
   <h2>▤ ثبت هزینه خودرو</h2>
   <label>نوع هزینه</label>
-  <select id="expenseTitle">
-   <option>سوخت</option><option>تعمیرات</option>
-   <option>تعویض روغن</option><option>بیمه</option>
-   <option>قطعات یدکی</option><option>سایر</option>
-  </select>
-  <label>مبلغ (تومان)</label>
-  <input id="expenseAmount" type="number" placeholder="مبلغ هزینه">
-  <label>توضیحات</label>
-  <input id="expenseNote" placeholder="توضیحات اختیاری">
+  <select id="expenseTitle"><option>سوخت</option><option>تعمیرات</option><option>تعویض روغن</option><option>بیمه</option><option>قطعات یدکی</option><option>سایر</option></select>
+  <label>مبلغ (تومان)</label><input id="expenseAmount" type="number" placeholder="مبلغ هزینه">
+  <label>توضیحات</label><input id="expenseNote" placeholder="توضیحات اختیاری">
   <button class="full" onclick="addExpense()">ثبت هزینه</button>
  </div>
  <div class="card"><h2>لیست هزینه‌ها</h2><div id="expenseList"></div></div>
@@ -220,14 +166,10 @@ footer{text-align:center;color:#626873;font-size:10px;padding:20px}
 <section id="history" class="page">
  <div class="card">
   <h2>⚙ ثبت سوابق سرویس</h2>
-  <label>عنوان سرویس یا تعمیر</label>
-  <input id="serviceTitle" placeholder="مثلاً تعویض لنت ترمز">
-  <label>کارکرد هنگام سرویس</label>
-  <input id="serviceKm" type="number" placeholder="کیلومتر">
-  <label>تاریخ سرویس</label>
-  <input id="serviceDate" type="date">
-  <label>توضیحات</label>
-  <textarea id="serviceNote" placeholder="توضیحات سرویس"></textarea>
+  <label>عنوان سرویس یا تعمیر</label><input id="serviceTitle" placeholder="مثلاً تعویض لنت ترمز">
+  <label>کارکرد هنگام سرویس</label><input id="serviceKm" type="number" placeholder="کیلومتر">
+  <label>تاریخ سرویس</label><input id="serviceDate" type="date">
+  <label>توضیحات</label><textarea id="serviceNote" placeholder="توضیحات سرویس"></textarea>
   <button class="full" onclick="addService()">ثبت سابقه</button>
  </div>
  <div class="card"><h2>سوابق ثبت‌شده</h2><div id="serviceList"></div></div>
@@ -241,129 +183,75 @@ footer{text-align:center;color:#626873;font-size:10px;padding:20px}
  <button onclick="showPage('expenses',this)"><span class="navico">▤</span>هزینه‌ها</button>
  <button onclick="showPage('history',this)"><span class="navico">⚙</span>سوابق</button>
 </nav>
-
 <footer>CarCare © 2026 | مدیریت هوشمند خودرو</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-function load(key,fallback){
- try{return JSON.parse(localStorage.getItem(key))??fallback}
- catch{return fallback}
-}
-function save(key,value){
- localStorage.setItem(key,JSON.stringify(value));
-}
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 let vehicle=load("cc_vehicle",{});
 let reminders=load("cc_reminders",[]);
 let expenses=load("cc_expenses",[]);
 let services=load("cc_services",[]);
-
-function money(value){
- return Number(value||0).toLocaleString("fa-IR");
-}
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+function money(v){return Number(v||0).toLocaleString("fa-IR")}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(id){showPage(id,document.querySelector(`nav button[onclick*="'${id}'"]`))}
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $(id).classList.add("active");
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
+ if(btn)btn.classList.add("active");
  render();
+ window.scrollTo(0,0);
 }
 function saveVehicle(){
- vehicle={
- name:$("carName").value.trim(),
- year:$("carYear").value.trim(),
- plate:$("carPlate").value.trim(),
- km:$("carKm").value
- };
- save("cc_vehicle",vehicle);
- render();
- alert("مشخصات خودرو ذخیره شد.");
+ vehicle={name:$("carName").value.trim(),year:$("carYear").value.trim(),plate:$("carPlate").value.trim(),km:$("carKm").value};
+ save("cc_vehicle",vehicle);render();alert("مشخصات خودرو ذخیره شد.");
 }
 function addReminder(){
- const title=$("remTitle").value.trim(),date=$("remDate").value;
+ let title=$("remTitle").value.trim(),date=$("remDate").value;
  if(!title||!date){alert("عنوان و تاریخ را وارد کنید.");return}
  reminders.push({id:Date.now(),title,date,km:$("remKm").value});
  save("cc_reminders",reminders);
  $("remTitle").value="";$("remDate").value="";$("remKm").value="";
  render();alert("یادآور ثبت شد.");
 }
-function deleteReminder(id){
- reminders=reminders.filter(x=>x.id!==id);
- save("cc_reminders",reminders);render();
-}
+function deleteReminder(id){reminders=reminders.filter(x=>x.id!==id);save("cc_reminders",reminders);render()}
 function addExpense(){
- const amount=Number($("expenseAmount").value);
+ let amount=Number($("expenseAmount").value);
  if(!amount||amount<=0){alert("مبلغ معتبر وارد کنید.");return}
- expenses.push({
- id:Date.now(),title:$("expenseTitle").value,amount,
- note:$("expenseNote").value,
- date:new Date().toLocaleDateString("fa-IR")
- });
- save("cc_expenses",expenses);
- $("expenseAmount").value="";$("expenseNote").value="";
+ expenses.push({id:Date.now(),title:$("expenseTitle").value,amount,note:$("expenseNote").value,date:new Date().toLocaleDateString("fa-IR")});
+ save("cc_expenses",expenses);$("expenseAmount").value="";$("expenseNote").value="";
  render();alert("هزینه ثبت شد.");
 }
-function deleteExpense(id){
- expenses=expenses.filter(x=>x.id!==id);
- save("cc_expenses",expenses);render();
-}
+function deleteExpense(id){expenses=expenses.filter(x=>x.id!==id);save("cc_expenses",expenses);render()}
 function addService(){
- const title=$("serviceTitle").value.trim();
+ let title=$("serviceTitle").value.trim();
  if(!title){alert("عنوان سرویس را وارد کنید.");return}
- services.push({
- id:Date.now(),title,km:$("serviceKm").value,
- date:$("serviceDate").value,note:$("serviceNote").value
- });
+ services.push({id:Date.now(),title,km:$("serviceKm").value,date:$("serviceDate").value,note:$("serviceNote").value});
  save("cc_services",services);
- $("serviceTitle").value="";$("serviceKm").value="";
- $("serviceDate").value="";$("serviceNote").value="";
- render();alert("سابقه سرویس ثبت شد.");
+ $("serviceTitle").value="";$("serviceKm").value="";$("serviceDate").value="";$("serviceNote").value="";
+ render();alert("سابقه ثبت شد.");
 }
-function deleteService(id){
- services=services.filter(x=>x.id!==id);
- save("cc_services",services);render();
-}
+function deleteService(id){services=services.filter(x=>x.id!==id);save("cc_services",services);render()}
 function render(){
- $("vehicleSummary").textContent=vehicle.name
- ?vehicle.name+" | مدل "+(vehicle.year||"نامشخص")+" | کارکرد "+money(vehicle.km)+" کیلومتر"
- :"هنوز خودرویی ثبت نشده است.";
-
+ $("vehicleSummary").textContent=vehicle.name?vehicle.name+" | مدل "+(vehicle.year||"نامشخص")+" | "+money(vehicle.km)+" کیلومتر":"هنوز خودرویی ثبت نشده است";
  $("reminderCount").textContent=money(reminders.length);
  $("serviceCount").textContent=money(services.length);
  $("totalCost").textContent=money(expenses.reduce((s,x)=>s+Number(x.amount||0),0))+" تومان";
-
- const sorted=reminders.slice().sort((a,b)=>a.date.localeCompare(b.date));
- $("upcoming").innerHTML=sorted.length
- ?sorted.slice(0,4).map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>سررسید: ${safe(x.date)}</small></div>`).join("")
- :'<div class="empty">یادآوری ثبت نشده است.</div>';
-
- $("reminderList").innerHTML=reminders.length
- ?reminders.map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>تاریخ: ${safe(x.date)} | کیلومتر: ${safe(x.km||"ثبت نشده")}</small><br><button class="danger" onclick="deleteReminder(${x.id})">حذف یادآور</button></div>`).join("")
- :'<div class="empty">هنوز یادآوری ندارید.</div>';
-
- $("expenseList").innerHTML=expenses.length
- ?expenses.slice().reverse().map(x=>`<div class="item"><strong>${safe(x.title)} - ${money(x.amount)} تومان</strong><small>${safe(x.date)} | ${safe(x.note)}</small><br><button class="danger" onclick="deleteExpense(${x.id})">حذف هزینه</button></div>`).join("")
- :'<div class="empty">هزینه‌ای ثبت نشده است.</div>';
-
- $("serviceList").innerHTML=services.length
- ?services.slice().reverse().map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>تاریخ: ${safe(x.date||"ثبت نشده")} | کارکرد: ${money(x.km)} کیلومتر<br>${safe(x.note)}</small><br><button class="danger" onclick="deleteService(${x.id})">حذف سابقه</button></div>`).join("")
- :'<div class="empty">سابقه‌ای ثبت نشده است.</div>';
+ let sorted=reminders.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ $("upcoming").innerHTML=sorted.length?sorted.slice(0,4).map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>سررسید: ${safe(x.date)}</small></div>`).join(""):'<div class="empty">یادآوری ثبت نشده است.</div>';
+ $("reminderList").innerHTML=reminders.length?reminders.map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>تاریخ: ${safe(x.date)} | کیلومتر: ${safe(x.km||"ثبت نشده")}</small><br><button class="danger" onclick="deleteReminder(${x.id})">حذف</button></div>`).join(""):'<div class="empty">هنوز یادآوری ندارید.</div>';
+ $("expenseList").innerHTML=expenses.length?expenses.slice().reverse().map(x=>`<div class="item"><strong>${safe(x.title)} - ${money(x.amount)} تومان</strong><small>${safe(x.date)} | ${safe(x.note)}</small><br><button class="danger" onclick="deleteExpense(${x.id})">حذف</button></div>`).join(""):'<div class="empty">هزینه‌ای ثبت نشده است.</div>';
+ $("serviceList").innerHTML=services.length?services.slice().reverse().map(x=>`<div class="item"><strong>${safe(x.title)}</strong><small>تاریخ: ${safe(x.date||"ثبت نشده")} | کارکرد: ${money(x.km)} کیلومتر<br>${safe(x.note)}</small><br><button class="danger" onclick="deleteService(${x.id})">حذف</button></div>`).join(""):'<div class="empty">سابقه‌ای ثبت نشده است.</div>';
 }
 $("carName").value=vehicle.name||"";
 $("carYear").value=vehicle.year||"";
 $("carPlate").value=vehicle.plate||"";
 $("carKm").value=vehicle.km||"";
 render();
-
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(console.error);
- });
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
 }
 </script>
 </body>
