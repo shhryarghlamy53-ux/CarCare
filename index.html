@@ -109,20 +109,20 @@ footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
  <div class="hero"><div><h2>خوش آمدید 👋</h2><p>خودروی خود را هوشمندانه مدیریت کنید</p></div><div class="hero-logo"><div class="brand">Car<span>Care</span></div><small>SMART VEHICLE MANAGEMENT</small><small>دستیار هوشمند نگهداری و مدیریت خودرو</small></div><div class="pill" id="vehicleSummary">هنوز خودرویی ثبت نشده است</div></div>
  <div class="card"><label>خودروی فعال</label><select id="activeVehicleSelect" onchange="setActiveVehicle(this.value)"></select></div>
  <div class="stats">
-  <div class="stat"><div class="stat-head">◷ یادآورهای فعال</div><strong id="reminderCount">۰</strong></div>
-  <div class="stat"><div class="stat-head">⚙ تعداد سرویس‌ها</div><strong id="serviceCount">۰</strong></div>
-  <div class="stat"><div class="stat-head">▤ مجموع هزینه‌ها</div><strong id="totalCost">۰</strong></div>
-  <div class="stat"><div class="stat-head">🚗 تعداد خودروها</div><strong id="vehicleCount">۰</strong></div>
+  <div class="stat"><div class="stat-head"> 🟢 یادآورهای فعال</div><strong id="reminderCount">۰</strong></div>
+  <div class="stat"><div class="stat-head"> 🔧 تعداد سرویس‌ها</div><strong id="serviceCount">۰</strong></div>
+  <div class="stat"><div class="stat-head"> 💲 مجموع هزینه‌ها</div><strong id="totalCost">۰</strong></div>
+  <div class="stat"><div class="stat-head"> 🚘 تعداد خودروها</div><strong id="vehicleCount">۰</strong></div>
  </div>
  <div class="section"><h2>دسترسی سریع</h2></div>
  <div class="grid2">
-  <button onclick="go('vehicle')">🚗 مدیریت خودروها</button><button onclick="go('reminders')">◷ یادآور جدید</button>
+  <button onclick="go('vehicle')">مدیریت خودروها</button><button onclick="go('reminders')">◷ یادآور جدید</button>
   <button onclick="go('expenses')">▤ ثبت هزینه</button><button onclick="go('history')">⚙ ثبت سرویس</button>
-  <button onclick="go('parts')">🔧 برنامه تعویض قطعات</button><button onclick="go('products')">🛢 کاتالوگ محصولات</button>
+  <button onclick="go('parts')">برنامه تعویض قطعات</button><button onclick="go('products')">🛢 کاتالوگ محصولات</button>
  </div>
  <div class="section"><h2>یادآورهای نزدیک</h2></div><div class="card"><div id="upcoming"></div></div>
 </section>
-<section id="vehicle" class="page"><div class="card"><h2>🚗 افزودن خودرو</h2>
+<section id="vehicle" class="page"><div class="card"><h2>افزودن خودرو</h2>
 <label>نام خودرو</label><input id="carName" placeholder="مثلاً پژو ۲۰۶">
 <div class="grid2"><div><label>مدل سال</label><input id="carYear" placeholder="مثلاً ۱۳۹۰"></div><div><label>شماره پلاک</label><input id="carPlate" placeholder="اختیاری"></div></div>
 <label>نوع موتور / حجم موتور</label><input id="carEngine" placeholder="مثلاً TU5">
@@ -132,7 +132,7 @@ footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
 <section id="expenses" class="page"><div class="card"><h2>▤ ثبت هزینه خودرو</h2><label>خودرو</label><select id="expenseVehicle"></select><label>نوع هزینه</label><select id="expenseTitle"><option>سوخت</option><option>تعمیرات</option><option>تعویض روغن</option><option>بیمه</option><option>قطعات یدکی</option><option>سایر</option></select><label>مبلغ (تومان)</label><input id="expenseAmount" type="number" min="1"><label>توضیحات</label><input id="expenseNote"><button class="full" onclick="addExpense()">ثبت هزینه</button></div><div class="card"><h2>لیست هزینه‌ها</h2><div id="expenseList"></div></div></section>
 <section id="history" class="page"><div class="card"><h2>⚙ ثبت سوابق سرویس</h2><label>خودرو</label><select id="serviceVehicle"></select><label>عنوان سرویس یا تعمیر</label><input id="serviceTitle" placeholder="مثلاً تعویض لنت ترمز"><label>کارکرد هنگام سرویس</label><input id="serviceKm" type="number" min="0"><label>تاریخ سرویس</label><input id="serviceDate" type="date"><label>توضیحات</label><textarea id="serviceNote"></textarea><button class="full" onclick="addService()">ثبت سابقه</button></div><div class="card"><h2>سوابق ثبت‌شده</h2><div id="serviceList"></div></div></section>
 <section id="parts" class="page"><div class="card"><h2>🔧 برنامه تعویض قطعات</h2><label>خودرو</label><select id="partsVehicle" onchange="renderParts()"></select><div class="hint">فاصله‌ها نمونه عمومی‌اند؛ دفترچه راهنما و مشخصات موتور ملاک نهایی است.</div><div id="partsList"></div></div><div class="card"><h2>ثبت تعویض قطعه</h2><label>قطعه</label><select id="partType"></select><div class="grid2"><div><label>کیلومتر فعلی</label><input id="partCurrentKm" type="number" min="0"></div><div><label>تاریخ تعویض</label><input id="partDate" type="date"></div></div><label>فاصله بعدی (کیلومتر)</label><input id="partIntervalKm" type="number" min="1"><label>فاصله زمانی بعدی (ماه)</label><input id="partIntervalMonths" type="number" min="1"><button class="full" onclick="recordPart()">ثبت تعویض قطعه</button></div><div class="card"><button class="full" onclick="go('products')">مشاهده محصولات مرتبط</button></div></section>
-<section id="products" class="page"><div class="card"><h2>🛢 کاتالوگ محصولات و پیشنهادها</h2><label>خودروی موردنظر</label><select id="productVehicle" onchange="renderProducts()"></select><div class="hint">محصولات نمونه‌اند. پیش از خرید، گرانروی، استاندارد، کد موتور و شماره فنی را با دفترچه خودرو تطبیق دهید.</div><div class="filters"><select id="productCategory" onchange="renderProducts()"><option value="all">همه دسته‌ها</option><option>روغن و روانکار</option><option>فیلترها</option><option>ترمز و ایمنی</option><option>موتور و جرقه</option><option>تسمه و انتقال قدرت</option><option>باتری و برق</option><option>مایعات و نگهداری</option><option>لاستیک و مصرفی</option></select><select id="productSearchType" onchange="renderProducts()"><option value="all">همه محصولات</option><option value="recommended">پیشنهادهای مرتبط با سرویس</option></select></div><input id="productSearch" placeholder="جست‌وجوی نام یا برند..." oninput="renderProducts()"><div id="productList"></div></div></section>
+<section id="products" class="page"><div class="card"><h2>کاتالوگ محصولات و پیشنهادها</h2><label>خودروی موردنظر</label><select id="productVehicle" onchange="renderProducts()"></select><div class="hint">محصولات نمونه‌اند. پیش از خرید، گرانروی، استاندارد، کد موتور و شماره فنی را با دفترچه خودرو تطبیق دهید.</div><div class="filters"><select id="productCategory" onchange="renderProducts()"><option value="all">همه دسته‌ها</option><option>روغن و روانکار</option><option>فیلترها</option><option>ترمز و ایمنی</option><option>موتور و جرقه</option><option>تسمه و انتقال قدرت</option><option>باتری و برق</option><option>مایعات و نگهداری</option><option>لاستیک و مصرفی</option></select><select id="productSearchType" onchange="renderProducts()"><option value="all">همه محصولات</option><option value="recommended">پیشنهادهای مرتبط با سرویس</option></select></div><input id="productSearch" placeholder="جست‌وجوی نام یا برند..." oninput="renderProducts()"><div id="productList"></div></div></section>
 </main>
 
 <nav>
