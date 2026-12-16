@@ -117,14 +117,14 @@ footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
  <div class="section"><h2>دسترسی سریع</h2></div>
  <div class="grid2">
   <button onclick="go('vehicle')">مدیریت خودروها</button><button onclick="go('reminders')">◷ یادآور جدید</button>
-  <button onclick="go('expenses')">▤ ثبت هزینه</button><button onclick="go('history')">⚙ ثبت سرویس</button>
+  <button onclick="go('expenses')">ثبت هزینه</button><button onclick="go('history')">⚙ ثبت سرویس</button>
   <button onclick="go('parts')">برنامه تعویض قطعات</button><button onclick="go('products')">🛢 کاتالوگ محصولات</button>
  </div>
  <div class="section"><h2>یادآورهای نزدیک</h2></div><div class="card"><div id="upcoming"></div></div>
 </section>
 <section id="vehicle" class="page"><div class="card"><h2>افزودن خودرو</h2>
 <label>نام خودرو</label><input id="carName" placeholder="مثلاً پژو ۲۰۶">
-<div class="grid2"><div><label>مدل سال</label><input id="carYear" placeholder="مثلاً ۱۳۹۰"></div><div><label>شماره پلاک</label><input id="carPlate" placeholder="اختیاری"></div></div>
+<div class="grid2"><div><label>مدل سال</label><input id="carYear" placeholder="مثلاً ۱۳۹۰"></div><div><label></label></div></div>
 <label>نوع موتور / حجم موتور</label><input id="carEngine" placeholder="مثلاً TU5">
 <label>کارکرد فعلی (کیلومتر)</label><input id="carKm" type="number" min="0">
 <button class="full" onclick="saveVehicle()">افزودن خودرو</button></div><div class="card"><h2>خودروهای ثبت‌شده</h2><div id="vehicleList"></div></div></section>
