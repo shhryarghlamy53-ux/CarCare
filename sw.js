@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "carcare-v3";
+const CACHE_NAME = "carcare-v4";
 
 const FILES_TO_CACHE = [
   "./",
