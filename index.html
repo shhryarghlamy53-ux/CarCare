@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -51,12 +52,54 @@ button.danger{background:#81272d}
 .product-info small{display:block;line-height:1.9;font-size:10px;color:var(--muted)}
 .product-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .product-actions button{padding:8px 10px;font-size:10px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#191c22;border-top:1px solid #353943;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav button{flex:1;background:transparent;color:#ff626a;padding:6px 1px;font-size:10px;font-weight:normal;line-height:1.8;min-width:0}
+
+/* نوار پایین یکدست */
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ align-items:stretch;
+ background:#191c22;
+ border-top:1px solid #353943;
+ padding:8px 2px calc(8px + env(safe-area-inset-bottom));
+ z-index:5;
+}
+nav button{
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ background:transparent;
+ color:#ff626a;
+ padding:6px 1px;
+ font-size:10px;
+ font-weight:normal;
+ line-height:1.4;
+ border-radius:9px;
+}
 nav button.active{background:#352126}
-.nav-icon{width:23px;height:23px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-icon{
+ width:23px;
+ height:23px;
+ flex:0 0 23px;
+ display:block;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+nav button span{display:block;white-space:nowrap}
 footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
-@media(max-width:390px){.product-img{width:65px;height:65px;flex-basis:65px}nav button{font-size:9px}}
+@media(max-width:390px){
+ .product-img{width:65px;height:65px;flex-basis:65px}
+ nav button{font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -91,18 +134,34 @@ footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
 <section id="parts" class="page"><div class="card"><h2>🔧 برنامه تعویض قطعات</h2><label>خودرو</label><select id="partsVehicle" onchange="renderParts()"></select><div class="hint">فاصله‌ها نمونه عمومی‌اند؛ دفترچه راهنما و مشخصات موتور ملاک نهایی است.</div><div id="partsList"></div></div><div class="card"><h2>ثبت تعویض قطعه</h2><label>قطعه</label><select id="partType"></select><div class="grid2"><div><label>کیلومتر فعلی</label><input id="partCurrentKm" type="number" min="0"></div><div><label>تاریخ تعویض</label><input id="partDate" type="date"></div></div><label>فاصله بعدی (کیلومتر)</label><input id="partIntervalKm" type="number" min="1"><label>فاصله زمانی بعدی (ماه)</label><input id="partIntervalMonths" type="number" min="1"><button class="full" onclick="recordPart()">ثبت تعویض قطعه</button></div><div class="card"><button class="full" onclick="go('products')">مشاهده محصولات مرتبط</button></div></section>
 <section id="products" class="page"><div class="card"><h2>🛢 کاتالوگ محصولات و پیشنهادها</h2><label>خودروی موردنظر</label><select id="productVehicle" onchange="renderProducts()"></select><div class="hint">محصولات نمونه‌اند. پیش از خرید، گرانروی، استاندارد، کد موتور و شماره فنی را با دفترچه خودرو تطبیق دهید.</div><div class="filters"><select id="productCategory" onchange="renderProducts()"><option value="all">همه دسته‌ها</option><option>روغن و روانکار</option><option>فیلترها</option><option>ترمز و ایمنی</option><option>موتور و جرقه</option><option>تسمه و انتقال قدرت</option><option>باتری و برق</option><option>مایعات و نگهداری</option><option>لاستیک و مصرفی</option></select><select id="productSearchType" onchange="renderProducts()"><option value="all">همه محصولات</option><option value="recommended">پیشنهادهای مرتبط با سرویس</option></select></div><input id="productSearch" placeholder="جست‌وجوی نام یا برند..." oninput="renderProducts()"><div id="productList"></div></div></section>
 </main>
+
 <nav>
-<button class="active" onclick="showPage('home',this)">⌂<br>خانه</button>
+<button class="active" onclick="showPage('home',this)">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
+<span>خانه</span>
+</button>
 <button onclick="showPage('vehicle',this)">
-<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.5-5h11L19 11"/><path d="M3 11h18v8H3z"/><path d="M6 19v2M18 19v2M3 15h3M18 15h3"/><circle cx="7" cy="16" r="1"/><circle cx="17" cy="16" r="1"/></svg>
-خودروها</button>
-<button onclick="showPage('reminders',this)">◷<br>یادآورها</button>
-<button onclick="showPage('expenses',this)">▤<br>هزینه‌ها</button>
-<button onclick="showPage('parts',this)">🔧<br>قطعات</button>
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.5-5h11L19 11"/><path d="M3 11h18v8H3z"/><path d="M6 19v2M18 19v2"/><circle cx="7" cy="16" r="1"/><circle cx="17" cy="16" r="1"/></svg>
+<span>خودروها</span>
+</button>
+<button onclick="showPage('reminders',this)">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<span>یادآورها</span>
+</button>
+<button onclick="showPage('expenses',this)">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+<span>هزینه‌ها</span>
+</button>
+<button onclick="showPage('parts',this)">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3z"/></svg>
+<span>قطعات</span>
+</button>
 <button onclick="showPage('products',this)">
-<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
-محصولات</button>
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h2l2.5 12h12l3-9H5"/></svg>
+<span>محصولات</span>
+</button>
 </nav>
+
 <footer>CarCare © 2026 | مدیریت هوشمند خودرو</footer>
 <script>
 const $=id=>document.getElementById(id);
