@@ -1,4 +1,5 @@
-const CACHE_NAME = "carcare-v4";
+
+const CACHE_NAME = "carcare-v5";
 
 const FILES_TO_CACHE = [
   "./",
@@ -6,36 +7,76 @@ const FILES_TO_CACHE = [
   "./manifest.webmanifest"
 ];
 
+// نصب نسخه جدید
 self.addEventListener("install", event => {
-  self.skipWaiting();
-
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(FILES_TO_CACHE))
+      .then(() => self.skipWaiting())
   );
 });
 
+// فعال‌سازی و حذف کش‌های قدیمی
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
+    caches.keys()
+      .then(keys => Promise.all(
         keys
           .filter(key => key.startsWith("carcare-") && key !== CACHE_NAME)
           .map(key => caches.delete(key))
-      );
-    }).then(() => self.clients.claim())
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
+// مدیریت درخواست‌ها
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
 
-  const url = new URL(event.request.url);
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
 
   if (url.origin !== self.location.origin) return;
 
+  // صفحه اصلی همیشه نسخه جدید را بررسی می‌کند
+  if (
+    request.mode === "navigate" ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname === "/"
+  ) {
+    event.respondWith(
+      fetch(request, { cache: "no-cache" })
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(request, copy);
+            });
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then(cached => {
+          return cached || caches.match("./index.html");
+        }))
+    );
+    return;
+  }
+
+  // سایر فایل‌ها
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+
+      return fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(request, copy);
+          });
+        }
+        return response;
+      });
+    })
   );
 });
