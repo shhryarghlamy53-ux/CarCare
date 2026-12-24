@@ -57,6 +57,14 @@ nav button.active{background:#352126}
 .nav-icon{width:23px;height:23px;flex:0 0 23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button span{display:block;white-space:nowrap}
 footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
+#jalaliCalendar{background:var(--card);color:white;border:1px solid #414651;border-radius:18px;width:92%;max-width:380px;padding:18px;font-family:Tahoma;direction:rtl}
+#jalaliCalendar::backdrop{background:rgba(0,0,0,.7)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-bottom:16px}
+.cal-grid button{padding:10px 2px;background:#30343d}
+.cal-grid button.selected{background:var(--red)}
+.cal-grid .day-name{font-size:11px;color:var(--muted);padding:5px 0}
+#jalaliDateButton{margin:8px 0 15px}
 @media(max-width:390px){.product-img{width:65px;height:65px;flex-basis:65px}nav button{font-size:9px}}
 </style>
 </head>
@@ -134,7 +142,14 @@ footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
 <h2>ثبت یادآور جدید</h2>
 <label>خودرو</label><select id="remVehicle"></select>
 <label>عنوان یادآور</label><input id="remTitle" placeholder="مثلاً تعویض روغن">
-<label>تاریخ سررسید</label><input id="remDate" type="date">
+
+<label>تاریخ سررسید</label>
+<input id="remDate" type="hidden">
+<button type="button" class="full secondary"
+onclick="openJalaliCalendar()" id="jalaliDateButton">
+انتخاب سررسید
+</button>
+
 <label>کارکرد سررسید</label><input id="remKm" type="number" min="0">
 <button class="full" onclick="addReminder()">ثبت یادآور</button>
 </div>
@@ -263,6 +278,12 @@ footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
 
 <footer>CarCare © 2026 | مدیریت هوشمند خودرو</footer>
 
+<dialog id="jalaliCalendar">
+<div id="jalaliContent"></div>
+<button type="button" class="full secondary"
+onclick="$('jalaliCalendar').close()">بستن</button>
+</dialog>
+
 <script>
 const $=id=>document.getElementById(id);
 
@@ -289,6 +310,120 @@ function money(v){
 return Number(v||0).toLocaleString('fa-IR')
 }
 
+/* تقویم شمسی */
+
+const faMonths=[
+'فروردین','اردیبهشت','خرداد','تیر',
+'مرداد','شهریور','مهر','آبان',
+'آذر','دی','بهمن','اسفند'
+];
+
+const faDays=['ش','ی','د','س','چ','پ','ج'];
+
+const faFormatter=new Intl.DateTimeFormat(
+'en-US-u-ca-persian-nu-latn',{
+year:'numeric',month:'numeric',day:'numeric'
+});
+
+function jalaliParts(date){
+const p=faFormatter.formatToParts(date);
+const get=t=>Number(p.find(x=>x.type===t).value);
+return {y:get('year'),m:get('month'),d:get('day')};
+}
+
+function isoLocal(date){
+return date.getFullYear()+'-'+
+String(date.getMonth()+1).padStart(2,'0')+'-'+
+String(date.getDate()).padStart(2,'0');
+}
+
+function displayJalali(iso){
+if(!iso)return 'ثبت نشده';
+const date=new Date(iso+'T12:00:00');
+if(isNaN(date.getTime()))return iso;
+const p=jalaliParts(date);
+return (p.y+'/'+String(p.m).padStart(2,'0')+'/'+
+String(p.d).padStart(2,'0')).replace(/[0-9]/g,
+n=>'۰۱۲۳۴۵۶۷۸۹'[Number(n)]);
+}
+
+let calYear,calMonth;
+
+function openJalaliCalendar(){
+const value=$('remDate').value;
+const date=value?new Date(value+'T12:00:00'):new Date();
+const p=jalaliParts(date);
+calYear=p.y;
+calMonth=p.m;
+drawJalaliCalendar();
+$('jalaliCalendar').showModal();
+}
+
+function changeJalaliMonth(n){
+calMonth+=n;
+if(calMonth>12){calMonth=1;calYear++}
+if(calMonth<1){calMonth=12;calYear--}
+drawJalaliCalendar();
+}
+
+function drawJalaliCalendar(){
+let start=null;
+const guess=new Date(calYear+621,0,1,12);
+
+for(let i=0;i<500;i++){
+const p=jalaliParts(guess);
+if(p.y===calYear&&p.m===calMonth&&p.d===1){
+start=new Date(guess);
+break;
+}
+guess.setDate(guess.getDate()+1);
+}
+
+if(!start)return;
+
+let offset=(start.getDay()+1)%7;
+let cells='';
+
+for(let i=0;i<offset;i++)cells+='<div></div>';
+
+let date=new Date(start);
+
+while(true){
+const p=jalaliParts(date);
+if(p.y!==calYear||p.m!==calMonth)break;
+
+const iso=isoLocal(date);
+const selected=$('remDate').value===iso;
+
+cells+=`<button type="button"
+class="${selected?'selected':''}"
+onclick="selectJalaliDate('${iso}')">
+${p.d.toLocaleString('fa-IR')}
+</button>`;
+
+date.setDate(date.getDate()+1);
+}
+
+$('jalaliContent').innerHTML=`
+<div class="cal-head">
+<button type="button" onclick="changeJalaliMonth(-1)">❮</button>
+<strong>${faMonths[calMonth-1]} ${calYear.toLocaleString('fa-IR')}</strong>
+<button type="button" onclick="changeJalaliMonth(1)">❯</button>
+</div>
+<div class="cal-grid">
+${faDays.map(d=>`<div class="day-name">${d}</div>`).join('')}
+${cells}
+</div>`;
+}
+
+function selectJalaliDate(iso){
+$('remDate').value=iso;
+$('jalaliDateButton').textContent=displayJalali(iso);
+$('jalaliCalendar').close();
+}
+
+/* قطعات */
+
 const suggestions=[
 {id:'oil',name:'روغن موتور',km:5000,months:6},
 {id:'oilfilter',name:'فیلتر روغن',km:5000,months:6},
@@ -301,6 +436,8 @@ const suggestions=[
 {id:'coolant',name:'مایع خنک‌کننده',km:40000,months:24},
 {id:'gear',name:'روغن گیربکس',km:40000,months:24}
 ];
+
+/* کاتالوگ محصولات */
 
 const products=[
 {id:'ad-oil',name:'روغن موتور ADINOL',brand:'ADINOL',category:'روغن و روانکار',part:'oil',spec:'گرانروی و استاندارد مطابق دفترچه موتور',image:'./assets/products/adinol-engine-oil.jpg',tip:'گرانروی و استاندارد تأییدشده سازنده را بررسی کنید.'},
@@ -317,7 +454,7 @@ const products=[
 {id:'gear-oil',name:'روغن گیربکس LIQUI MOLY',brand:'LIQUI MOLY',category:'روغن و روانکار',part:'gear',spec:'نوع گیربکس و تأییدیه دقیق',image:'./assets/products/liqui-moly-gear-oil.jpg',tip:'روغن گیربکس دستی و اتوماتیک یکسان نیستند.'},
 {id:'battery',name:'باتری خودرو VARTA',brand:'VARTA',category:'باتری و برق',part:null,spec:'ابعاد، قطب‌بندی و ظرفیت مناسب',image:'./assets/products/varta-battery.jpg',tip:'مشخصات سازنده خودرو را بررسی کنید.'},
 {id:'wiper',name:'تیغه برف‌پاک‌کن BOSCH',brand:'BOSCH',category:'لاستیک و مصرفی',part:null,spec:'طول تیغه و نوع اتصال مناسب',image:'./assets/products/bosch-wiper.jpg',tip:'طول هر دو تیغه را جداگانه بررسی کنید.'},
-{id:'tire',name:'لاستیک MICHELIN',brand:'MICHELIN',category:'لاستیک و مصرفی',part:null,spec:'سایز و شاخص بار و سرعت مطابق خودرو',image:'./assets/products/michelin-tire.jpg',tip:'مشخصات درج‌شده روی لاستیک را با توصیه سازنده تطبیق دهید.'}
+{id:'tire',name:'لاستیک MICHELIN',brand:'MICHELIN',category:'لاستیک و مصرفی',part:null,spec:'سایز و شاخص بار و سرعت مطابق خودرو',image:'./assets/products/michelin-tire.jpg',tip:'مشخصات درج‌شده روی لاستیک را با توصیه سازنده مقایسه کنید.'}
 ];
 
 let vehicles=load('cc_vehicles',[]);
@@ -332,23 +469,20 @@ let partIntervals=load('cc_part_intervals',{});
 if(!Array.isArray(vehicles))vehicles=[];
 
 // انتقال اطلاعات نسخه قدیمی فقط برای اولین بار
-// خالی بودن لیست خودروها به معنی نیاز به انتقال نیست.
 if(localStorage.getItem('cc_vehicles')===null){
-  let old=load('cc_vehicle',null);
-  if(old&&old.name){
-    old.id=old.id||uid();
-    vehicles=[old];
-    activeVehicleId=old.id;
-  }
-  save('cc_vehicles',vehicles);
+let old=load('cc_vehicle',null);
+if(old&&old.name){
+old.id=old.id||uid();
+vehicles=[old];
+activeVehicleId=old.id;
+}
+save('cc_vehicles',vehicles);
 }
 
-// پایان انتقال اطلاعات قدیمی
-// حتی اگر همه خودروها حذف شوند، لیست خالی ذخیره می‌شود.
 save('cc_vehicle_migrated',true);
 
 if(!vehicles.some(v=>v.id===activeVehicleId)){
-  activeVehicleId=vehicles[0]?.id||'';
+activeVehicleId=vehicles[0]?.id||'';
 }
 save('cc_active_vehicle',activeVehicleId);
 
@@ -433,7 +567,6 @@ Object.keys(partIntervals)
 if(activeVehicleId===id)
 activeVehicleId=vehicles[0]?.id||'';
 
-// پاک کردن اطلاعات قدیمی برای جلوگیری از بازگشت خودرو
 let old=load('cc_vehicle',null);
 if(old&&(old.id===id||vehicles.length===0)){
 localStorage.removeItem('cc_vehicle');
@@ -467,6 +600,10 @@ id:uid(),vehicleId,title,date,km:$('remKm').value
 
 save('cc_reminders',reminders);
 ['remTitle','remDate','remKm'].forEach(x=>$(x).value='');
+$('jalaliDateButton').textContent='انتخاب سررسید';
+
+activeVehicleId=vehicleId;
+save('cc_active_vehicle',activeVehicleId);
 render()
 }
 
@@ -735,12 +872,12 @@ $('vehicleList').innerHTML=vehicles.length?vehicles.map(x=>`
 $('upcoming').innerHTML=ownRem.length?
 ownRem.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4).map(x=>`
 <div class="item"><strong>${safe(x.title)}</strong>
-<small>سررسید: ${safe(x.date)}</small></div>`).join(''):
+<small>سررسید: ${safe(displayJalali(x.date))}</small></div>`).join(''):
 '<div class="empty">یادآوری ثبت نشده است.</div>';
 
 $('reminderList').innerHTML=ownRem.length?ownRem.map(x=>`
 <div class="item"><strong>${safe(x.title)}</strong>
-<small>تاریخ: ${safe(x.date)} | کیلومتر: ${safe(x.km||'ثبت نشده')}</small><br>
+<small>تاریخ: ${safe(displayJalali(x.date))} | کیلومتر: ${safe(x.km||'ثبت نشده')}</small><br>
 <button class="danger" onclick="deleteReminder('${safe(x.id)}')">حذف</button>
 </div>`).join(''):'<div class="empty">یادآوری ندارید.</div>';
 
