@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -98,7 +99,6 @@ footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
 
 <div class="stats">
 <div class="stat"><div class="stat-head">یادآورهای فعال</div><strong id="reminderCount">۰</strong></div>
-<div class="stat"><div class="stat-head">تعداد سرویس‌ها</div><strong id="serviceCount">۰</strong></div>
 <div class="stat"><div class="stat-head">مجموع هزینه‌ها</div><strong id="totalCost">۰</strong></div>
 <div class="stat"><div class="stat-head">تعداد خودروها</div><strong id="vehicleCount">۰</strong></div>
 </div>
@@ -108,7 +108,6 @@ footer{text-align:center;color:#656b75;font-size:10px;padding:20px}
 <button onclick="go('vehicle')">مدیریت خودروها</button>
 <button onclick="go('reminders')">یادآور جدید</button>
 <button onclick="go('expenses')">ثبت هزینه</button>
-<button onclick="go('history')">ثبت سرویس</button>
 <button onclick="go('parts')">برنامه تعویض قطعات</button>
 <button onclick="go('products')">کاتالوگ محصولات</button>
 </div>
@@ -172,20 +171,6 @@ onclick="openJalaliCalendar()" id="jalaliDateButton">
 <div class="card"><h2>لیست هزینه‌ها</h2><div id="expenseList"></div></div>
 </section>
 
-<section id="history" class="page">
-<div class="card">
-<h2>ثبت سوابق سرویس</h2>
-<label>خودرو</label><select id="serviceVehicle"></select>
-<label>عنوان سرویس یا تعمیر</label>
-<input id="serviceTitle" placeholder="مثلاً تعویض لنت ترمز">
-<label>کارکرد هنگام سرویس</label><input id="serviceKm" type="number" min="0">
-<label>تاریخ سرویس</label><input id="serviceDate" type="date">
-<label>توضیحات</label><textarea id="serviceNote"></textarea>
-<button class="full" onclick="addService()">ثبت سابقه</button>
-</div>
-<div class="card"><h2>سوابق ثبت‌شده</h2><div id="serviceList"></div></div>
-</section>
-
 <section id="parts" class="page">
 <div class="card">
 <h2>برنامه تعویض قطعات</h2>
@@ -234,7 +219,7 @@ onclick="openJalaliCalendar()" id="jalaliDateButton">
 
 <select id="productSearchType" onchange="renderProducts()">
 <option value="all">همه محصولات</option>
-<option value="recommended">پیشنهادهای مرتبط با سرویس</option>
+<option value="recommended">پیشنهادهای مرتبط با قطعات</option>
 </select>
 </div>
 
@@ -462,7 +447,6 @@ let activeVehicleId=load('cc_active_vehicle','');
 
 let reminders=load('cc_reminders',[]);
 let expenses=load('cc_expenses',[]);
-let services=load('cc_services',[]);
 let partRecords=load('cc_part_records',[]);
 let partIntervals=load('cc_part_intervals',{});
 
@@ -557,7 +541,6 @@ if(!confirm('خودرو و اطلاعات وابسته حذف شود؟'))return;
 vehicles=vehicles.filter(v=>v.id!==id);
 reminders=reminders.filter(x=>x.vehicleId!==id);
 expenses=expenses.filter(x=>x.vehicleId!==id);
-services=services.filter(x=>x.vehicleId!==id);
 partRecords=partRecords.filter(x=>x.vehicleId!==id);
 
 Object.keys(partIntervals)
@@ -581,7 +564,6 @@ save('cc_vehicles',vehicles);
 save('cc_active_vehicle',activeVehicleId);
 save('cc_reminders',reminders);
 save('cc_expenses',expenses);
-save('cc_services',services);
 save('cc_part_records',partRecords);
 save('cc_part_intervals',partIntervals)
 }
@@ -635,31 +617,6 @@ render()
 function deleteExpense(id){
 expenses=expenses.filter(x=>x.id!==id);
 save('cc_expenses',expenses);
-render()
-}
-
-function addService(){
-let vehicleId=selectedVehicle('serviceVehicle'),
-title=$('serviceTitle').value.trim();
-
-if(!vehicleId||!title)
-return alert('خودرو و عنوان سرویس را وارد کنید.');
-
-services.push({
-id:uid(),vehicleId,title,
-km:$('serviceKm').value,
-date:$('serviceDate').value,
-note:$('serviceNote').value
-});
-
-save('cc_services',services);
-['serviceTitle','serviceKm','serviceDate','serviceNote'].forEach(x=>$(x).value='');
-render()
-}
-
-function deleteService(id){
-services=services.filter(x=>x.id!==id);
-save('cc_services',services);
 render()
 }
 
@@ -810,7 +767,7 @@ $('productList').innerHTML=list.length?list.map(p=>`
 <small>برند: ${safe(p.brand)}<br>
 دسته: ${safe(p.category)}<br>
 ${safe(p.spec)}<br>${safe(p.tip)}</small>
-<span class="pill">${p.part?'مرتبط با سرویس خودرو':'لوازم عمومی خودرو'}</span>
+<span class="pill">${p.part?'مرتبط با برنامه تعویض قطعات':'لوازم عمومی خودرو'}</span>
 <span class="pill">نیازمند تطبیق فنی</span>
 <div class="product-actions">
 <button class="secondary" onclick="showProductDetail('${p.id}')">جزئیات</button>
@@ -850,15 +807,13 @@ $('vehicleSummary').textContent=v?
 'هنوز خودرویی ثبت نشده است';
 
 $('reminderCount').textContent=money(reminders.filter(x=>x.vehicleId===activeVehicleId).length);
-$('serviceCount').textContent=money(services.filter(x=>x.vehicleId===activeVehicleId).length);
 $('totalCost').textContent=money(expenses.filter(x=>x.vehicleId===activeVehicleId).reduce((s,x)=>s+Number(x.amount||0),0))+' تومان';
 $('vehicleCount').textContent=money(vehicles.length);
 
-['activeVehicleSelect','remVehicle','expenseVehicle','serviceVehicle','partsVehicle','productVehicle'].forEach(populateSelect);
+['activeVehicleSelect','remVehicle','expenseVehicle','partsVehicle','productVehicle'].forEach(populateSelect);
 
 let ownRem=reminders.filter(x=>x.vehicleId===activeVehicleId),
-ownExp=expenses.filter(x=>x.vehicleId===activeVehicleId),
-ownServ=services.filter(x=>x.vehicleId===activeVehicleId);
+ownExp=expenses.filter(x=>x.vehicleId===activeVehicleId);
 
 $('vehicleList').innerHTML=vehicles.length?vehicles.map(x=>`
 <div class="item">
@@ -887,13 +842,6 @@ $('expenseList').innerHTML=ownExp.length?ownExp.slice().reverse().map(x=>`
 <button class="danger" onclick="deleteExpense('${safe(x.id)}')">حذف</button>
 </div>`).join(''):'<div class="empty">هزینه‌ای ثبت نشده است.</div>';
 
-$('serviceList').innerHTML=ownServ.length?ownServ.slice().reverse().map(x=>`
-<div class="item"><strong>${safe(x.title)}</strong>
-<small>تاریخ: ${safe(x.date||'ثبت نشده')} | کارکرد: ${money(x.km)} کیلومتر<br>
-${safe(x.note)}</small><br>
-<button class="danger" onclick="deleteService('${safe(x.id)}')">حذف</button>
-</div>`).join(''):'<div class="empty">سابقه‌ای ثبت نشده است.</div>';
-
 renderParts();
 renderProducts()
 }
@@ -912,20 +860,6 @@ if('serviceWorker'in navigator)
 window.addEventListener('load',()=>
 navigator.serviceWorker.register('./sw.js').catch(console.error)
 );
-</script><script>
-const originalCalendarDraw = drawJalaliCalendar;
-
-drawJalaliCalendar = function() {
-    originalCalendarDraw();
-
-    const heading = document.querySelector('#jalaliContent .cal-head strong');
-
-    if (heading) {
-        heading.textContent =
-            faMonths[calMonth - 1] + ' ' +
-            calYear.toLocaleString('fa-IR', {useGrouping: false});
-    }
-};
 </script>
 </body>
 </html>
