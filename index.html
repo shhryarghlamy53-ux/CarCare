@@ -913,5 +913,20 @@ window.addEventListener('load',()=>
 navigator.serviceWorker.register('./sw.js').catch(console.error)
 );
 </script>
+  <script>
+const originalCalendarDraw = drawJalaliCalendar;
+
+drawJalaliCalendar = function() {
+    originalCalendarDraw();
+
+    const heading = document.querySelector('#jalaliContent .cal-head strong');
+
+    if (heading) {
+        heading.textContent =
+            faMonths[calMonth - 1] + ' ' +
+            calYear.toLocaleString('fa-IR', {useGrouping: false});
+    }
+};
+  </script>
 </body>
 </html>
